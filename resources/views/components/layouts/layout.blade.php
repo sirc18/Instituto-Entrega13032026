@@ -13,11 +13,10 @@
 <body>
 <x-layouts.header />
 <x-layouts.nav />
-
-
 <main class="h-main bg-main">
     {{$slot}}
 </main>
+
 <x-layouts.footer />
 
 </body>

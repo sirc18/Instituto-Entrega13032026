@@ -3,6 +3,9 @@
 use App\Http\Controllers\MainController;
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LangController;
 
@@ -11,10 +14,12 @@ use App\Http\Controllers\LangController;
 Route::get('/',[MainController::class,'index'])->name('main');
 
 
+
 Route::view("sobre_nosotros", "about")->name("about");
 Route::view("noticias", "noticias");
-Route::view("alumnos", "alumnos");
-Route::view("profesores", "profesores");
+Route::view("projects", "projects");
+Route::view("students", "students");
+Route::view("teachers", "teachers");
 
 
 //Pruebas
@@ -40,3 +45,7 @@ Route::fallback(function () {
 });
 //Route::post("set_lang", [LangController::class, "__invoke"]);
 Route::post("set_lang",LangController::class)->name("set_lang");
+
+Route::resource("projects", ProjectController::class)->middleware('auth');
+Route::resource("teachers", TeacherController::class)->middleware('auth');
+Route::resource("students", StudentController::class);

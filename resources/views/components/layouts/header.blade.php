@@ -1,90 +1,107 @@
 {{--Diseño pantalla grande no móvil--}}
-<header class="hidden lg:flex flex-row justify-between items-center p-3
-h-header bg-header
-">
-    <img class="max-h-full" src="{{asset("/images/logo.png")}}" alt="logo">
+<header class="hidden lg:flex flex-row justify-between items-center p-3 h-header"
+        style="background-color: #2fa894;">
 
-    <h1 class="text-5xl text-titulo">{{__("GESTION DE INSTITUTO")}}</h1>
-    <div class="space-x-2">
-        <form action="{{route("set_lang")}}" method="POST">
+    <!-- IZQUIERDA: Logo -->
+    <div class="flex items-center">
+        <img class="h-24" src="{{ asset('/images/logo.png') }}" alt="logo">
+    </div>
+
+    <!-- CENTRO: Título -->
+    <div class="flex-1 text-center">
+        <h1 class="text-4xl font-bold text-titulo tracking-wide">
+            {{ __("GESTION DE INSTITUTO") }}
+        </h1>
+    </div>
+
+    <!-- DERECHA: Idioma + Auth -->
+    <div class="flex items-center space-x-4">
+
+        <!-- Selector idioma -->
+        <form action="{{ route('set_lang') }}" method="POST">
             @csrf
-            <select name="lang" id="lang"
-                    onchange="this.form.submit()">
-                {{--            HAcer que el option sea un submit--}}
-                <option selected disabled>{{__("Selecciona idioma")}}</option>
+            <select name="lang"
+                    onchange="this.form.submit()"
+                    class="select select-bordered select-sm">
+                <option selected disabled>{{ __("Idioma") }}</option>
                 @foreach(config("langs") as $lang => $detail)
-                    <option value="{{$lang}}">{{$detail['name']}}&nbsp&nbsp&nbsp {{$detail['flag']}}  </option>
+                    <option value="{{ $lang }}">
+                        {{ $detail['flag'] }} {{ $detail['name'] }}
+                    </option>
                 @endforeach
             </select>
         </form>
+
         @guest
-
-            <a href="{{route("login")}}">
-                <button class="btn btn-sm btn-primary">{{__("Login")}}</button>
+            <a href="{{ route('login') }}" class="btn btn-sm btn-primary">
+                {{ __("Login") }}
             </a>
-            <a href="{{route("register")}}">
-                <button class="btn btn-sm btn-primary">{{__("Register")}}</button>
+            <a href="{{ route('register') }}" class="btn btn-sm btn-outline">
+                {{ __("Register") }}
             </a>
-
         @endguest
+
         @auth
-            <span class="text-green-800 text-3xl">{{auth()->user()->name}}
-            <form action="{{route("logout")}}" method="POST">
-                @csrf
-                <button class="btn btn-primary" type="submit">Logout</button>
-            </form>
+            <div class="flex items-center space-x-3">
+                <span class="text-lg font-semibold text-green-800">
+                    {{ auth()->user()->name }}
+                </span>
 
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button class="btn btn-sm btn-error" type="submit">
+                        Logout
+                    </button>
+                </form>
+            </div>
         @endauth
-    </div>
 
+    </div>
 </header>
 
 {{--Diseño pantalla móvil--}}
-<header class="lg:hidden flex flex-row justify-center items-center p-5 space-x-5
- bg-header
-">
-    <img class="max-h-full w-48 " src="{{asset("/images/logo.png")}}" alt="logo">
+<header class="lg:hidden flex flex-row justify-between items-center p-5 bg-header">
+    <!-- Logo a la izquierda -->
+    <div class="flex-shrink-0">
+        <img class="max-h-full w-30" src="{{asset('/images/logo.png')}}" alt="logo">
+    </div>
 
-    <div class=" flex flex-col space-y-3 ">
-
+    <!-- Menú y idioma a la derecha -->
+    <div class="flex items-center space-x-4">
         @guest
+            <!-- Menú hamburguesa -->
             <div class="relative">
-                <label for="menu_login" class="fixed inset-0 bg-black/40
-                            opacity-0 pointer-events-none
-                            peer-checked:opacity-100
-                            peer-checked:pointer-events-auto
-                            transition-opacity duration-300
-                    "></label>
-
-                <label for="menu_login">
-                    <img class="w-6 h-6 " src="{{asset("/images/burguer.png")}}" alt="burguer button">
+                <label for="menu_login" class="cursor-pointer">
+                    <img class="w-6 h-6" src="{{asset('/images/burguer.png')}}" alt="menu button">
                 </label>
                 <input type="checkbox" class="peer sr-only" id="menu_login">
-                <div class="hidden peer-checked:flex  flex-col  absolute left-8 ">
-                    <a href="{{route("login")}}">
-                        <button class="btn btn-sm btn-primary">{{__("Login")}}</button>
+                <div class="hidden peer-checked:flex flex-col absolute right-0 mt-2 bg-white p-2 shadow-lg">
+                    <a href="{{route('login')}}">
+                        <button class="btn btn-sm btn-primary">{{__('Login')}}</button>
                     </a>
-                    <a href="{{route("register")}}">
-                        <button class="btn btn-sm btn-primary">{{__("Register")}}</button>
+                    <a href="{{route('register')}}">
+                        <button class="btn btn-sm btn-primary">{{__('Register')}}</button>
                     </a>
                 </div>
             </div>
-    @endguest
+        @endguest
+
+        <!-- Icono de idiomas -->
         <div class="relative">
-            <label for="menu_lang">
-                <img class="w-6 h-6 " src="{{asset("/images/lang.png")}}" alt="burguer button">
+            <label for="menu_lang" class="cursor-pointer">
+                <img class="w-6 h-6" src="{{asset('/images/lang.png')}}" alt="language button">
             </label>
             <input type="checkbox" class="peer sr-only" id="menu_lang">
-            <form action="{{route("set_lang")}}" method="POST" class="hidden peer-checked:flex flex-col absolute left-6 top-0 bg-white p-2">
+            <form action="{{route('set_lang')}}" method="POST"
+                  class="hidden peer-checked:flex flex-col absolute right-0 mt-2 bg-white p-2 shadow-lg">
                 @csrf
-
-                    @foreach(config("langs") as $lang => $detail)
-                        <button type="submit" value="{{$lang}}">{{$detail['flag']}}  </button>
-                    @endforeach
-                </select>
+                @foreach(config('langs') as $lang => $detail)
+                    <button type="submit" name="lang" value="{{$lang}}">
+                        {{$detail['flag']}}
+                    </button>
+                @endforeach
             </form>
-
         </div>
-
+    </div>
 </header>
 

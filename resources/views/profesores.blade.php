@@ -13,10 +13,12 @@
 <header>
     <a href="/about">About</a>
     <a href="/noticias">Noticias</a>
-    <a href="/alumnos">Alumnos</a>
+    <a href="/projects">Projectos</a>
+    <a href="/teachers">Profesores</a>
+    <a href="/student">Alumnos</a>
 </header>
 <main>
-    <h1>Estoy en Noticias</h1>
+    <h1>Estoy en Profesores</h1>
 </main>
 </body>
 </html>

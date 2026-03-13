@@ -6,12 +6,13 @@ use Illuminate\Http\Request;
 
 class MainController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $nombre = "Manuel";
-        $numero = rand(1,100);
-//        return "<h1>Estoy en main</h1>";
-        return view("main",["nombre"=>$nombre, "numero"=>$numero]);
-    }
+        $numero = rand(1, 100);
+       return view("main",["nombre"=>$nombre, "numero"=>$numero]);
+//    }
 
-    //
+        //
+    }
 }
